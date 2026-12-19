@@ -1,23 +1,40 @@
 # Biz Novel Studio Site
 
-Biz Novel Studio 的独立品牌落地页，承载两个开源项目的产品介绍和入口：
+Biz Novel Studio 的独立品牌官网，承载两个开源项目的产品介绍和入口：
 
 - [Biz Novel Studio](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant)，可视化 AI 长篇小说创作工作台
 - [Ani Book Skill](https://github.com/ExplosiveCoderflome/ani-book-skill)，支持中文和英文长篇的便携 Agent Skill
 
+## 技术栈
+
+- Astro 静态生成
+- TypeScript 配置
+- React Islands 按需接入复杂局部交互
+- MDX 和 Content Collections 作为后续内容扩展方向
+- GitHub Actions + GitHub Pages 作为当前预览部署
+
+官网源码与两个产品仓库保持分离。
+
 ## 本地预览
 
-这是一个无构建依赖的静态站点。可以直接打开 `index.html`，也可以运行任意静态服务器：
+需要 Node.js 22.23.4 或更高版本，以及 pnpm：
 
 ```bash
-python -m http.server 4173
+pnpm install
+pnpm dev
 ```
 
-然后访问 `http://localhost:4173`。
+构建生产文件：
+
+```bash
+pnpm build
+```
+
+构建产物输出到 `dist/`。
 
 ## 部署
 
-`.github/workflows/deploy.yml` 会把仓库部署到 GitHub Pages。绑定 `biznovelstudio.com` 前，需要先确认当前 Mintlify 文档站已经迁移到 `docs.biznovelstudio.com`，避免两个站点争用同一个根域名。
+`.github/workflows/deploy.yml` 会先运行 Astro 构建，再把 `dist/` 部署到 GitHub Pages。绑定 `biznovelstudio.com` 前，需要先确认当前 Mintlify 文档站已经迁移到 `docs.biznovelstudio.com`，避免两个站点争用同一个根域名。
 
 ## 页面职责
 
