@@ -37,3 +37,10 @@ The official landing page uses an editorial desk and manuscript laboratory as it
 - Decorative proof marks have `aria-hidden` attributes.
 - Product and screenshot images keep descriptive alternative text.
 - Navigation, language switching, and mobile menu remain keyboard-accessible native controls.
+
+## Motion system
+
+- The hero enters as a working desk. The paper rises, the editorial marks draw in, and the status strip settles after the sheet.
+- Sections below the opening composition reveal once as they enter the viewport. Product files and proof figures respond to hover with a small lift and registration line.
+- The workflow list draws a single vermilion progress line as it becomes visible.
+- `prefers-reduced-motion: reduce` disables entrance, hover, pulse, and floating motion while preserving all content and focus states.

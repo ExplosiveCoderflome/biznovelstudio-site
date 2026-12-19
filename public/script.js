@@ -4,6 +4,7 @@
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.desktop-nav');
   const year = document.querySelector('#year');
+  root.classList.add('js');
 
   function setLanguage(language) {
     const isEnglish = language === 'en';
@@ -40,6 +41,20 @@
       menuToggle?.setAttribute('aria-expanded', 'false');
     });
   });
+
+  const revealNodes = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    revealNodes.forEach((node) => revealObserver.observe(node));
+  } else {
+    revealNodes.forEach((node) => node.classList.add('is-visible'));
+  }
 
   if (year) year.textContent = String(new Date().getFullYear());
 })();
